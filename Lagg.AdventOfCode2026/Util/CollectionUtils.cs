@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Text;
 
@@ -15,6 +16,21 @@ public static class CollectionUtils {
 			return idx < 0
 				? idx
 				: idx + offset;
+		}
+	}
+
+	extension<T>(List<T> @this) {
+		public bool Pop(out T item) {
+			if (@this is List<T> list) {
+				int cnt = list.Count;
+				if (cnt > 0) {
+					item = list[cnt - 1];
+					list.RemoveAt(cnt - 1);
+					return true;
+				}
+			}
+			item = default(T);
+			return false;
 		}
 	}
 }
