@@ -12,40 +12,13 @@ using Lagg.AdventOfCode2026.Util;
 namespace Lagg.AdventOfCode2026;
 
 public static class Day1 {
-	public const string InputUri = @"https://adventofcode.com/2026/day/1/input";
 	public const string ExampleInput = "57\r\n57\r\n55\r\n57\r\n76\r\n78\r\n57\r\n45\r\n43\r\n78\r\n43\r\n76\r\n43\r\n78\r\n57\r\n45\r\n57\r\n76\r\n43\r\n43\r\n76";
 	public const long ExampleSolution1 = 186276;
 	public const long ExampleSolution2 = 193050;
-	private ref struct TopN {
-		private readonly Span<int> _Top;
-		public ReadOnlySpan<int> Values => this._Top.Slice(0, this.Count);
-		public readonly int N;
-		private int Count;
 
-		public TopN() => throw new NotImplementedException();
-		public TopN(int n) {
-			ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(n, 0, nameof(n));
-			this.N = n;
-			this.Count = 0;
-			this._Top = new int[this.N];
-			this._Top.Fill(int.MinValue);
-		}
+	public static string DataFilePath => Path.Join(Path.GetDirectoryName(Environment.ProcessPath!), "data", "day1.txt");
+	public static string Data => IoUtils.ReadAllText(DataFilePath, Encoding.UTF8);
 
-		public void Add(int val) {
-			unchecked {
-				for (int i = 0; i < this.N; i++) {
-					if (this._Top[i] < val) {
-						int prev = this._Top[i];
-						this._Top[i] = val;
-						val = prev;
-						Debug.Assert(this.Count >= 0);
-						this.Count = int.Max(this.Count, i);
-						Debug.Assert(this.Count <= this.N);
-					}
-				}
-			}
-		}
-	}
 	public static (long solution1, long solution2) SolveV1(string input, int n = 3) {
 		long[] nums = input
 			.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
@@ -73,9 +46,6 @@ public static class Day1 {
 		}
 		return (s1, s2);
 	}
-
-
-
 	public static (long solution1, long solution2) SolveV3(string input, int n = 3) {
 		Span<string> strs = input.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
 		Dictionary<int, int> counts = new();
@@ -230,11 +200,6 @@ public static class Day1 {
 			return (s1, s2);
 		}
 	}
-
-
-
-
 	public static (long solution1, long solution2) Solve(string input, int n = 3) => SolveV6(input, n);
-	public static string DataFilePath => Path.Join(Path.GetDirectoryName(Environment.ProcessPath!), "data", "day1.txt");
-	public static string Data => IoUtils.ReadAllText(DataFilePath, Encoding.UTF8);
+
 }
