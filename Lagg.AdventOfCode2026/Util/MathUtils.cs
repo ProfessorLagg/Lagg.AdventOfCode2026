@@ -93,4 +93,34 @@ public static class MathUtils {
 			}
 		}
 	}
+
+	extension<T>(T num) where T : struct, INumber<T>, IBinaryInteger<T>, ISignedNumber<T> {
+		/// <summary>Calculates the sign of <paramref name="num"/></summary>
+		/// <returns>
+		/// <see cref="T.NegativeOne"/> for negative numbers, 
+		/// <see cref="T.Zero"/> for numbers that exactly equal 0,
+		/// <see cref="T.One"/> for positive numbers
+		/// </returns>
+		public T GetSign() {
+			return num < T.Zero ? T.NegativeOne
+				: num > T.Zero ? T.One
+				: T.Zero;
+		}
+	}
+
+	public static T DivCeilSInt<T>(T x, T y) where T : struct, INumber<T>, IBinaryInteger<T>, ISignedNumber<T> {
+		T abs_x = T.Abs(x);
+		T abs_y = T.Abs(y);
+		T sign_x = x.GetSign();
+		T sign_y = y.GetSign();
+		T divFloor = x / y;
+		bool isEvenDivide = (divFloor * y) == x;
+		return divFloor + (isEvenDivide ? T.One : T.Zero);
+	}
+	public static T DivCeilUInt<T>(T x, T y) where T : struct, INumber<T>, IBinaryInteger<T>, IUnsignedNumber<T> {
+		T divFloor = x / y;
+		bool isEvenDivide = (divFloor * y) == x;
+		return divFloor + (isEvenDivide ? T.One : T.Zero);
+	}
+
 }
