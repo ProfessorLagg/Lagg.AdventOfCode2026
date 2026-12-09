@@ -9,7 +9,8 @@ namespace Lagg.AdventOfCode2026;
 
 internal class Program {
 	static void Main() {
-		SolveAll();
+		DebugDay3();
+		//SolveAll();
 	}
 
 	static void SolveAll() {
@@ -34,20 +35,16 @@ internal class Program {
 	}
 
 	private static void DebugDay3() {
-		uint s1 = 0u;
-		uint s2 = 0u;
+		ReadOnlySpan<Example<uint>> exp1 = Day3.ExamplesPart1.Span;
+		for (int i = 0; i < exp1.Length; i++) {
+			bool success = exp1[i].Test(Day3.Forest.ParseInputString, Day3.SolvePart1, out uint result);
+			if (success == false) { throw new Exception($"Failed solving part1-example{i}: expected {exp1[i].Solution}, but found {result}"); }
+		}
 
-		(s1, _) = Day3.Solve(Day3.ExampleInput1); Debug.Assert(s1 == Day3.ExampleSolution1);
-		(s1, _) = Day3.Solve(Day3.ExampleInput2); Debug.Assert(s1 == Day3.ExampleSolution2);
-		(s1, _) = Day3.Solve(Day3.ExampleInput3); Debug.Assert(s1 == Day3.ExampleSolution3);
-		(s1, _) = Day3.Solve(Day3.ExampleInput4); Debug.Assert(s1 == Day3.ExampleSolution4);
-		(s1, _) = Day3.Solve(Day3.ExampleInput5); Debug.Assert(s1 == Day3.ExampleSolution5);
-		(s1, _) = Day3.Solve(Day3.ExampleInput6); Debug.Assert(s1 == Day3.ExampleSolution6);
-		(s1, _) = Day3.Solve(Day3.ExampleInput7); Debug.Assert(s1 == Day3.ExampleSolution7);
-		(s1, _) = Day3.Solve(Day3.ExampleInput8); Debug.Assert(s1 == Day3.ExampleSolution8);
-		(s1, _) = Day3.Solve(Day3.ExampleInput9); Debug.Assert(s1 == Day3.ExampleSolution9);
-		(s1, _) = Day3.Solve(Day3.ExampleInput10); Debug.Assert(s1 == Day3.ExampleSolution10);
-		(s1, _) = Day3.Solve(Day3.Data);
-
+		ReadOnlySpan<Example<uint>> exp2 = Day3.ExamplesPart2.Span;
+		for (int i = 0; i < exp2.Length; i++) {
+			bool success = exp2[i].Test(Day3.Forest.ParseInputString, Day3.SolvePart2, out uint result);
+			if (success == false) { throw new Exception($"Failed solving part2-example{i}: expected {exp2[i].Solution}, but found {result}"); }
+		}
 	}
 }
